@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartFarm | About Project</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="project.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">SF</span><span>SmartFarm<small>SMART IRRIGATION</small></span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="index.html#monitoring"><span>◷</span> Monitoring & History</a>
+        <a class="nav-link active" href="project.html"><span>ⓘ</span> About Project</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="connection-mini"><span class="status-dot demo"></span><div><strong>Prototype</strong><small>Hardware integration pending</small></div></div><p>Smart irrigation, made simple.</p></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow">ABOUT THE SOLUTION</p><h1>About SmartFarm</h1></div><div class="topbar-right"><span class="demo-label"><span class="status-dot demo"></span> PROTOTYPE</span><div class="avatar">SF</div></div></header>
+      <section class="project-hero">
+        <div class="hero-copy"><p class="eyebrow">SMART AGRICULTURE · CONNECTED CONTROL</p><h2>Reliable irrigation, even where mobile networks are limited.</h2><p>SmartFarm is designed to help farmers control and monitor a water pump over a long-range LoRa link, with an ESP32 gateway providing app and web connectivity whenever Wi-Fi is available.</p><a class="btn btn-primary inline-btn" href="index.html">Open dashboard →</a></div>
+        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="field field-one"></div><div class="field field-two"></div><div class="field field-three"></div><div class="signal">⌁</div></div>
+      </section>
+      <section class="section-block"><div class="section-title"><p class="eyebrow">HOW IT WORKS</p><h2>System architecture</h2><p>The website is the user interface. Physical pump control is performed by the team's hardware controller.</p></div>
+        <div class="architecture-grid">
+          <article class="architecture-card"><span class="step-number">01</span><div class="architecture-icon">▣</div><h3>Web / Mobile Interface</h3><p>The farmer selects pump controls, timer duration and irrigation schedules.</p></article>
+          <article class="architecture-card"><span class="step-number">02</span><div class="architecture-icon">⌁</div><h3>ESP32 Gateway</h3><p>Receives user requests, communicates with the dashboard when connected and manages gateway functions.</p></article>
+          <article class="architecture-card"><span class="step-number">03</span><div class="architecture-icon">↔</div><h3>LoRa Communication</h3><p>Transfers commands and status messages between the gateway and remote pump-side unit.</p></article>
+          <article class="architecture-card"><span class="step-number">04</span><div class="architecture-icon">◉</div><h3>UNO + Relay</h3><p>The pump-side controller operates the relay and reports its commanded state.</p></article>
+        </div>
+      </section>
+      <section class="section-block two-column-info">
+        <article class="info-card"><p class="eyebrow">KEY CAPABILITIES</p><h2>Designed for practical use</h2><ul class="feature-list"><li>Long-range LoRa communication</li><li>Remote pump ON/OFF command interface</li><li>Two-way command acknowledgement and status reporting</li><li>Timer and schedule interface</li><li>Connection and activity monitoring</li><li>Web interface designed for simple operation</li></ul></article>
+        <article class="info-card soft-card"><p class="eyebrow">CURRENT DEVELOPMENT STATUS</p><h2>Website prototype</h2><p>This version demonstrates the dashboard interaction using simulated data stored in the browser. It does not yet send commands to the ESP32 or confirm real pump operation.</p><div class="status-explain"><span class="status-dot demo"></span><strong>Demo mode active</strong></div><p class="small-note">Real-time operation requires an agreed API or communication method from the hardware team.</p></article>
+      </section>
+      <footer class="footer"><span>© 2026 SmartFarm Irrigation System</span><span>Project overview</span></footer>
+    </main>
+  </div>
+</body>
+</html>

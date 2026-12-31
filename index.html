@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SmartFarm irrigation monitoring and control dashboard">
+  <title>SmartFarm | Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">SF</span><span>SmartFarm<small>SMART IRRIGATION</small></span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link active" href="index.html"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="#monitoring"><span>◷</span> Monitoring & History</a>
+        <a class="nav-link" href="project.html"><span>ⓘ</span> About Project</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-mini"><span class="status-dot demo"></span><div><strong>Demo mode</strong><small>Hardware not connected</small></div></div>
+        <p>Smart irrigation, made simple.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">SMART IRRIGATION SYSTEM</p><h1>Dashboard</h1></div>
+        <div class="topbar-right"><span class="demo-label"><span class="status-dot demo"></span> DEMO MODE</span><div class="avatar">SF</div></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><h2>Farm overview</h2><p>Monitor your pump and manage irrigation from one place.</p></div>
+        <div class="date-chip" id="currentDate">Loading date…</div>
+      </section>
+
+      <section class="status-grid" aria-label="System status">
+        <article class="status-card">
+          <div class="card-top"><span class="card-icon green-icon">◉</span><span class="muted-label">PUMP STATUS</span></div>
+          <div class="status-main"><strong id="pumpStatus">STOPPED</strong><span class="pill neutral" id="pumpPill">OFF</span></div>
+          <p id="pumpSubtext">Pump is currently switched off.</p>
+        </article>
+        <article class="status-card">
+          <div class="card-top"><span class="card-icon blue-icon">⌁</span><span class="muted-label">LORA RECEIVER</span></div>
+          <div class="status-main"><strong id="loraStatus">DEMO</strong><span class="pill demo-pill">SIMULATED</span></div>
+          <p>Live receiver connection will appear after API integration.</p>
+        </article>
+        <article class="status-card">
+          <div class="card-top"><span class="card-icon amber-icon">⌁</span><span class="muted-label">WI-FI / GATEWAY</span></div>
+          <div class="status-main"><strong id="wifiStatus">DEMO</strong><span class="pill demo-pill">SIMULATED</span></div>
+          <p>ESP32 Wi-Fi status is not connected in this demo.</p>
+        </article>
+        <article class="status-card">
+          <div class="card-top"><span class="card-icon violet-icon">◷</span><span class="muted-label">TODAY'S RUNTIME</span></div>
+          <div class="status-main"><strong id="runtimeToday">00:00:00</strong></div>
+          <p>Total simulated pump running time today.</p>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel control-panel">
+          <div class="panel-heading"><div><p class="eyebrow">MANUAL OPERATION</p><h2>Pump control</h2></div><span class="live-indicator"><span class="status-dot demo"></span> Demo control</span></div>
+          <p class="panel-description">Use the controls below to simulate starting or stopping the irrigation pump.</p>
+          <div class="pump-visual" id="pumpVisual"><div class="pump-ring"><span>♧</span></div><div><strong id="pumpVisualText">Pump is stopped</strong><small id="pumpVisualHint">Ready when you are</small></div></div>
+          <div class="button-row">
+            <button class="btn btn-primary" id="startPumpBtn" type="button">▶ Start pump</button>
+            <button class="btn btn-danger-outline" id="stopPumpBtn" type="button" disabled>■ Stop pump</button>
+          </div>
+          <p class="small-note">Demo only: these buttons do not operate a physical motor.</p>
+        </article>
+
+        <article class="panel timer-panel">
+          <div class="panel-heading"><div><p class="eyebrow">AUTOMATED CONTROL</p><h2>Run timer</h2></div><span class="panel-icon">◷</span></div>
+          <p class="panel-description">Choose how long the pump should run. In a connected system, the controller must enforce the stop command.</p>
+          <label for="timerDuration">Irrigation duration</label>
+          <div class="input-with-unit"><select id="timerDuration"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="custom">Custom duration</option></select></div>
+          <div id="customDurationWrap" class="custom-duration hidden"><label for="customDuration">Custom minutes</label><input id="customDuration" type="number" min="1" max="720" value="20"></div>
+          <div class="timer-display"><span id="timerDisplay">00:00</span><small id="timerMessage">No timer running</small></div>
+          <div class="button-row"><button class="btn btn-primary" id="startTimerBtn" type="button">Start timed irrigation</button><button class="btn btn-secondary" id="cancelTimerBtn" type="button" disabled>Cancel timer</button></div>
+        </article>
+      </section>
+
+      <section class="content-grid lower-grid">
+        <article class="panel schedule-panel">
+          <div class="panel-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2>Irrigation schedule</h2></div><span class="panel-icon">▦</span></div>
+          <p class="panel-description">Create a local demo schedule. A real schedule needs to be sent to and saved by the ESP32 controller.</p>
+          <form id="scheduleForm" class="schedule-form">
+            <div class="form-row"><div><label for="scheduleDate">Date</label><input id="scheduleDate" type="date" required></div><div><label for="scheduleTime">Start time</label><input id="scheduleTime" type="time" required></div></div>
+            <div class="form-row"><div><label for="scheduleDuration">Duration</label><select id="scheduleDuration"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></div><div><label for="scheduleLabel">Name (optional)</label><input id="scheduleLabel" type="text" maxlength="30" placeholder="Morning watering"></div></div>
+            <button class="btn btn-primary" type="submit">＋ Add schedule</button>
+          </form>
+          <div class="schedule-list" id="scheduleList"><p class="empty-state">No schedules added yet.</p></div>
+        </article>
+
+        <article class="panel activity-panel" id="monitoring">
+          <div class="panel-heading"><div><p class="eyebrow">SYSTEM RECORD</p><h2>Recent activity</h2></div><button class="text-button" id="clearHistoryBtn" type="button">Clear history</button></div>
+          <div class="activity-list" id="activityList"><p class="empty-state">No activity yet. Start the pump to create a demo record.</p></div>
+          <div class="history-footer"><span>Activity is stored in this browser.</span><span id="activityCount">0 records</span></div>
+        </article>
+      </section>
+
+      <footer class="footer"><span>© 2026 SmartFarm Irrigation System</span><span>Website prototype · Hardware integration pending</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
